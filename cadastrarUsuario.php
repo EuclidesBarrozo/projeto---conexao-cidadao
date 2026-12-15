@@ -10,7 +10,7 @@ if(isset($_POST["Notificacao"])){
 else{
     $notificacao = FALSE;
 }
-if($senha == $confirmarSenha){
+if($Senha == $confirmarSenha){
     $senhaHash = password_hash($Senha, PASSWORD_DEFAULT);
 
     //Conexão com Banco de Dados
@@ -20,12 +20,21 @@ if($senha == $confirmarSenha){
     
     $comando = $conn->prepare($sql);
     
-    $comando->execute([
+    $ok = $comando->execute([
         ':nome' => $nome,
         ':cpf' => $cpf, 
         ':email' => $email, 
         ':senha' => $senhaHash, 
         ':notificacao' => $notificacao
     ]);
+    session_start();
+    if ($ok) {
+        $_SESSION["mensagem"] = "Cadastro realizada com sucesso.";
+        $_SESSION["tema"] = "success";
+    } else {
+        $_SESSION["mensagem"] = "Não foi possível realizar o cadastro.";
+        $_SESSION["tema"] = "danger";
+    }
+    header("Location: login.html.php");
 }
 ?>

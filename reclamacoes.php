@@ -76,7 +76,7 @@ for ($i = 0; $i < 8; $i++) {
     $senha = $senha . $caracteres[random_int(0, strlen($caracteres) - 1)];
 }
 
-$comando->execute([
+$ok = $comando->execute([
     ':protocolo' => $maiorProtocolo,
     ':senha' => $senha, 
     ':categoria' => $Categoria,
@@ -90,7 +90,18 @@ $comando->execute([
     ':dataFinal' => NULL, 
     ':status' => 'Iniciada'
 ]);
-echo "Reclamação cadastrada com sucesso!";
+session_start();
+if ($ok) {
+    $_SESSION["mensagem"] = "Cadastro realizado com sucesso. 
+    Anote o protoco e senha para acompanhamento futuro.";
+    $_SESSION["protocoloSenha"] = "Protocolo: $maiorProtocolo, Senha: $senha";
+    $_SESSION["tema"] = "success";
+} else {
+    $_SESSION["mensagem"] = "Não foi possível realizar o cadastro.";
+    $_SESSION["tema"] = "danger";
+}
+
+header("Location: reclamacoes.html.php");
 
 
 

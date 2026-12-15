@@ -1,3 +1,16 @@
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+// Recupera mensagem de erro
+$mensagem = $_SESSION["mensagem"] ?? "";
+$protocoloSenha = $_SESSION["protocoloSenha"] ?? "";
+$tema = $_SESSION["tema"] ?? "";
+
+unset($_SESSION["mensagem"]);
+unset($_SESSION["protocoloSenha"]);
+
+?>
 <!DOCTYPE html>
 <html lang="pt-br">
 
@@ -9,6 +22,15 @@
 <body class="d-flex flex-column min-vh-100">
     <!--menu de navegação do site-->
     <?php require_once("cabecalho.php") ?>
+    <?php if (!empty($mensagem)): ?>
+        <div class="alert alert-<?= $tema ?> alert-dismissible fade show">
+            <?= nl2br(htmlspecialchars($mensagem)) ?><br>
+            <?php if (!empty($protocoloSenha)): ?>
+                <strong><?= nl2br(htmlspecialchars($protocoloSenha)) ?></strong><br>
+            <?php endif; ?>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div> 
+    <?php endif; ?>
 
     <div class="container">
         <div class="card p-4 my-3">

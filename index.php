@@ -53,6 +53,7 @@
  
 <!-- Rodapé -->
 <?php require_once("rodape.php") ?>
+
  <!-- JavaScript Bundle with Popper -->
     <!-- JavaScript Bundle with Popper -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/js/bootstrap.bundle.min.js"

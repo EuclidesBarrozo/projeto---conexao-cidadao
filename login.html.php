@@ -1,3 +1,13 @@
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+session_start();
+}
+// Recupera mensagem de erro
+$mensagem = $_SESSION["mensagem"] ?? "";
+$tema = $_SESSION["tema"] ?? "";
+
+unset($_SESSION["mensagem"]);
+?>
 <!DOCTYPE html>
 <html lang="pt-br">
 
@@ -10,6 +20,14 @@
     <!--menu de navegação do site-->
     <?php require_once("cabecalho.php") ?>
 
+    <?php if (!empty($mensagem)): ?>
+        <div class="alert alert-<?= $tema ?> alert-dismissible fade show">
+            <?= htmlspecialchars($mensagem) ?>
+    
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    <?php endif; ?>
+    
     <div class="container">
         <div class="card p-4 my-3">
             <h2 class="text-center">Login</h2>
